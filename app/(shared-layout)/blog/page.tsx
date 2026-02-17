@@ -4,12 +4,13 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api } from "@/convex/_generated/api";
 import { fetchQuery } from "convex/nextjs";
+import { useQuery } from "convex/react";
 import { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { Suspense, use } from "react";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -46,7 +47,8 @@ async function LoadingBlogList() {
     "use cache"
     cacheLife("hours")
     cacheTag("blog")
-    const data = await fetchQuery(api.posts.getPosts);
+    const data = await useQuery(api.posts.getPosts);
+    // const data = await fetchQuery(api.posts.getPosts);
 
     return (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
